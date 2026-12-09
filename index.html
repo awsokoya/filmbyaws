@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdul-Wakeel Sokoya — Photographer, Atlanta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Inter Tight',system-ui,sans-serif;background:#0E0E0E;color:#F2F0EC;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img{display:block}
+.view{display:none}
+.view.on{display:block}
+.view.fade{animation:fade .5s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.caps{text-transform:uppercase}
+
+/* line-through */
+.strike{position:relative;display:inline-block}
+.strike::after{content:"";position:absolute;left:0;right:0;top:52%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.strike:hover::after,.strike:focus-visible::after,.strike.hit::after{transform:scaleX(1)}
+
+.burger{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px}
+
+/* HOME */
+#home{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#111}
+#home .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+#home .shade{position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,0))}
+#home .burger{position:absolute;top:max(16px,env(safe-area-inset-top));left:12px;color:#F2F0EC;z-index:2}
+#home .name{position:absolute;left:24px;bottom:40px;right:24px;display:flex;flex-direction:column;gap:12px}
+#home .sub{margin:0;font-size:10px;letter-spacing:.24em;color:#D6D3CD}
+#home h1{margin:0;font-size:22px;line-height:1.35;font-weight:500;letter-spacing:.24em}
+@media (min-width:900px){
+  #home .name{left:56px;bottom:48px}
+  #home h1{font-size:30px;letter-spacing:.28em}
+  #home .sub{font-size:11px}
+  #home .burger{left:40px;top:32px}
+}
+
+/* MENU (work) */
+#menu{background:#0E0E0E;min-height:100vh}
+#menu{overflow-x:hidden}
+.row4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{position:relative;display:block;aspect-ratio:2/3;z-index:0;transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .55s ease}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile .veil{position:absolute;inset:0;background:rgba(242,240,236,0);transition:background .45s ease}
+.tile .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 12px;text-align:center;color:#0E0E0E;font-size:24px;font-weight:300;letter-spacing:.12em;text-transform:uppercase;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .45s ease}
+@media (hover:hover){
+  .tile:hover,.tile:focus-visible{transform:scale(1.06);z-index:2;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+  .tile:hover .veil,.tile:focus-visible .veil{background:rgba(242,240,236,.62)}
+  .tile:hover .lbl,.tile:focus-visible .lbl{opacity:1;transform:none}
+}
+@media (hover:none){
+  .tile .veil{background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 45%)}
+  .tile .lbl{opacity:1;transform:none;align-items:flex-end;padding-bottom:18px;color:#F2F0EC;font-size:14px}
+  .tile.hit .veil{background:rgba(242,240,236,.62)}
+  .tile.hit .lbl{color:#0E0E0E;align-items:center;font-size:18px}
+}
+@media (min-width:900px){.row4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.menu-nav{display:flex;justify-content:center;gap:56px;padding:64px 24px 40px;font-size:13px;letter-spacing:.22em;color:#C9C6C0}
+.menu-nav a{padding:12px 0}
+.menu-contact{display:flex;flex-direction:column;align-items:center;gap:18px;padding:0 24px 64px;color:#C9C6C0}
+.menu-contact .socials a{border-color:#C9C6C0;color:#C9C6C0}
+.menu-contact .socials a:hover{background:#F2F0EC;color:#0E0E0E;border-color:#F2F0EC}
+.menu-contact p{margin:0;font-size:13px;letter-spacing:.08em;text-align:center}
+.menu-contact p a{border-bottom:1px solid rgba(201,198,192,.4)}
+@media (min-width:900px){.menu-nav{padding:88px 32px 96px;gap:80px;font-size:14px}}
+.dark-foot{border-top:1px solid #2E2D2B;padding:24px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;letter-spacing:.16em;color:#A8A59F;text-align:center}
+
+/* LIGHT PAGES */
+.light{background:#F2F0EC;color:#0E0E0E;min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 20px 56px}
+@media (min-width:900px){.wrap{padding:28px 56px 88px}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-left:-12px}
+.top .who{font-size:12px;font-weight:500;letter-spacing:.2em;line-height:1.5;text-align:right}
+.tabs{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:8px;border-top:1px solid #D4D1CB;border-bottom:1px solid #D4D1CB;margin-top:16px;font-size:11px;letter-spacing:.08em}
+.tabs button{padding:14px 0;color:#6E6B66;white-space:nowrap;letter-spacing:inherit;text-transform:uppercase;transition:color .3s}
+.tabs button[aria-pressed="true"]{color:#0E0E0E;font-weight:600}
+@media (min-width:900px){.tabs{justify-content:flex-start;gap:48px;font-size:12px;letter-spacing:.14em}}
+.ghead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:28px 0 24px}
+.ghead h2{margin:0;font-size:30px;font-weight:300;letter-spacing:-.02em}
+.ghead p{margin:0;font-size:10px;letter-spacing:.2em;color:#6E6B66}
+@media (min-width:900px){.ghead h2{font-size:44px}}
+.grid{display:grid;grid-template-columns:1fr;justify-items:center;gap:32px}
+.grid figure{width:68%}
+@media (min-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin:0 auto;gap:48px 40px}.grid figure{width:100%}}
+.grid figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.grid .go img{cursor:pointer}
+.grid .go figcaption{display:flex;justify-content:space-between;gap:8px}
+.grid .ph.empty{display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-size:10px;letter-spacing:.18em;color:#6E6B66;text-transform:uppercase;border:1px dashed #B9B5AE;background:transparent}
+.back{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:10px 0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#3F3D3A}
+.s-note{margin:0 0 32px;max-width:520px;font-size:15px;line-height:1.6;color:#2A2927}
+.s-next{display:flex;justify-content:center;margin-top:56px}
+.grid .ph{aspect-ratio:4/5;background:#DAD7D1;overflow:hidden}
+.grid img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.grid figcaption{font-size:11px;letter-spacing:.14em;color:#3F3D3A}
+
+.contact-block{margin-top:56px;padding-top:32px;border-top:1px solid #D4D1CB;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.label{margin:0;font-size:11px;letter-spacing:.24em;color:#6E6B66}
+.socials{display:flex;gap:24px}
+.socials a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #0E0E0E;border-radius:50%;font-size:9px;letter-spacing:.12em;transition:background .3s,color .3s}
+.socials a:hover{background:#0E0E0E;color:#F2F0EC}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 30px;background:#0E0E0E;color:#F2F0EC;border:1px solid #0E0E0E;font-size:12px;letter-spacing:.2em;text-transform:uppercase;transition:background .3s,color .3s}
+.btn:hover{background:#F2F0EC;color:#0E0E0E}
+
+.legal{margin-top:40px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.legal p{margin:0;font-size:10px;letter-spacing:.16em;color:#6E6B66}
+.share-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.share-list{display:none;flex-direction:column;width:220px;border:1px solid #0E0E0E;background:#fff;font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-align:left}
+.share-list.open{display:flex}
+.share-list a{padding:14px 16px;border-bottom:1px solid #E2DFD9}
+.share-list a:last-child{border-bottom:0}
+.share-list a:hover{background:#F2F0EC}
+
+/* CONTACT */
+.c-main{max-width:560px}
+.c-main h2{margin:40px 0 24px;font-size:44px;font-weight:300;font-style:italic;letter-spacing:-.02em}
+.c-main p{margin:0 0 16px;font-size:15px;line-height:1.6;color:#2A2927}
+.c-main u{text-decoration:none;border-bottom:1px solid #0E0E0E}
+form{display:flex;flex-direction:column;gap:24px;margin-top:32px}
+form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#55534F;margin-bottom:4px}
+.field{width:100%;border:0;border-bottom:1px solid #8A8781;background:transparent;padding:12px 0;font:inherit;font-size:16px;color:#0E0E0E;border-radius:0}
+.field:focus{outline:none;border-bottom-color:#0E0E0E}
+.note{font-size:13px;color:#2A2927;min-height:20px}
+
+
+/* ABOUT */
+.a-main{display:grid;grid-template-columns:1fr;gap:32px;margin-top:40px;align-items:start}
+@media (min-width:900px){.a-main{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;margin-top:56px}}
+.a-photo{aspect-ratio:4/5;background:#DAD7D1;overflow:hidden;width:78%;justify-self:center}
+@media (min-width:900px){.a-photo{width:100%}}
+.a-photo img{width:100%;height:100%;object-fit:cover}
+.a-photo.empty{display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-size:10px;letter-spacing:.18em;color:#6E6B66;text-transform:uppercase;border:1px dashed #B9B5AE;background:transparent}
+.a-text h2{margin:0 0 24px;font-size:44px;font-weight:300;font-style:italic;letter-spacing:-.02em}
+.a-text p{margin:0 0 18px;font-size:16px;line-height:1.7;color:#2A2927;max-width:540px}
+.a-text .btn{margin-top:16px}
+
+/* series pages show each photo uncropped */
+#s-grid .ph{aspect-ratio:auto;background:transparent}
+#s-grid img{height:auto}
+
+/* LIGHTBOX */
+#lb{position:fixed;inset:0;background:rgba(10,10,10,.96);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
+#lb.open{display:flex}
+#lb img{max-width:100%;max-height:100%;object-fit:contain}
+#lb button{position:absolute;top:12px;right:12px;width:48px;height:48px;color:#F2F0EC;font-size:12px;letter-spacing:.2em}
+.preview-tag{position:fixed;right:10px;bottom:10px;z-index:40;background:rgba(14,14,14,.82);color:#F2F0EC;font-size:10px;letter-spacing:.14em;padding:6px 10px;text-transform:uppercase;pointer-events:none}
+</style>
+</head>
+<body>
+
+<!-- HOME -->
+<section id="home" class="view" aria-label="Home">
+  <img class="bg" src="img/blue-hero.jpg" alt="Close portrait of a woman with blue lashes in a lime dress at night">
+  <div class="shade" aria-hidden="true"></div>
+  <a class="burger" href="#menu" aria-label="Menu">
+    <svg aria-hidden="true" width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M0 1h22M0 7h22M0 13h22"/></svg>
+  </a>
+  <div class="name">
+    <p class="sub caps">Photographer — Atlanta, Georgia</p>
+    <h1 class="caps"><a class="strike" href="#menu" data-strike>Abdul-Wakeel</a><br><a class="strike" href="#contact" data-strike>Sokoya</a></h1>
+  </div>
+</section>
+
+<!-- MENU / WORK -->
+<section id="menu" class="view" aria-label="Menu">
+  <div class="row4">
+    <a class="tile" href="#gallery" data-cat="portraits" data-tile><img src="img/portraits-cover.jpg" alt=""><span class="veil" aria-hidden="true"></span><span class="lbl">Portraits</span></a>
+    <a class="tile" href="#gallery" data-cat="editorials" data-tile><img src="img/shoots/rashid-editorial/01.jpg" alt=""><span class="veil" aria-hidden="true"></span><span class="lbl">Editorials</span></a>
+    <a class="tile" href="#gallery" data-cat="client" data-tile><img src="img/dragon.jpg" alt=""><span class="veil" aria-hidden="true"></span><span class="lbl">Client Work</span></a>
+    <a class="tile" href="#gallery" data-cat="concepts" data-tile><img src="img/concepts-cover.jpg" alt=""><span class="veil" aria-hidden="true"></span><span class="lbl">Concepts</span></a>
+  </div>
+  <nav class="menu-nav caps" aria-label="More">
+    <a class="strike" href="#home" data-strike>Home</a>
+    <a class="strike" href="#about" data-strike>About</a>
+    <a class="strike" href="#contact" data-strike>Contact</a>
+  </nav>
+  <div class="menu-contact">
+    <div class="socials caps">
+      <a href="https://www.instagram.com/awsokoya/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+      <a href="mailto:filmbyaws@gmail.com" aria-label="Email"><svg aria-hidden="true" width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="16.8" height="12.8"/><path d="M1 1l8 6.5L17 1"/></svg></a>
+    </div>
+    <p><a href="https://www.instagram.com/awsokoya/" target="_blank" rel="noopener">@awsokoya</a><span aria-hidden="true">&nbsp;&nbsp;·&nbsp;&nbsp;</span><a href="mailto:filmbyaws@gmail.com">filmbyaws@gmail.com</a></p>
+  </div>
+  <footer class="dark-foot caps">
+    <span>© 2026 Abdul-Wakeel Sokoya. All rights reserved.</span>
+  </footer>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="view light" aria-label="Gallery">
+  <div class="wrap">
+    <header class="top">
+      <a class="burger" href="#menu" aria-label="Menu"><svg aria-hidden="true" width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M0 1h22M0 7h22M0 13h22"/></svg></a>
+      <a class="who caps" href="#menu">Abdul-Wakeel<br>Sokoya</a>
+    </header>
+    <nav class="tabs" aria-label="Categories">
+      <button type="button" data-tab="portraits">Portraits</button>
+      <button type="button" data-tab="editorials">Editorials</button>
+      <button type="button" data-tab="client">Client Work</button>
+      <button type="button" data-tab="concepts">Concepts</button>
+    </nav>
+    <div class="ghead">
+      <h2 id="g-title">Concepts</h2>
+      <p class="caps" id="g-count">04 photographs</p>
+    </div>
+    <div class="grid" id="g-grid"></div>
+
+    <section class="contact-block" aria-label="Contact">
+      <p class="label caps">Contact</p>
+      <div class="socials caps">
+        <a href="https://www.instagram.com/awsokoya/" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+        <a href="#contact" aria-label="Nova">Nova</a>
+        <a href="mailto:filmbyaws@gmail.com" aria-label="Email"><svg aria-hidden="true" width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="0.6" y="0.6" width="16.8" height="12.8"/><path d="M1 1l8 6.5L17 1"/></svg></a>
+      </div>
+      <span style="font-size:13px;letter-spacing:.08em">filmbyaws@gmail.com</span>
+      <a class="btn" href="#contact">Book a shoot</a>
+    </section>
+
+    <div class="legal" data-share-root>
+      <p class="caps">© 2026 Abdul-Wakeel Sokoya. All rights reserved.</p>
+      <button class="share-btn" type="button" aria-expanded="false" data-share-toggle>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="11" cy="2.5" r="1.8"/><circle cx="3" cy="7" r="1.8"/><circle cx="11" cy="11.5" r="1.8"/><path d="M4.6 6.1l4.8-2.7M4.6 7.9l4.8 2.7"/></svg>Share
+      </button>
+      <div class="share-list" data-share-list></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERIES (one concept shoot or editorial) -->
+<section id="series" class="view light" aria-label="Concept series">
+  <div class="wrap">
+    <header class="top">
+      <a class="burger" href="#menu" aria-label="Menu"><svg aria-hidden="true" width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M0 1h22M0 7h22M0 13h22"/></svg></a>
+      <a class="who caps" href="#menu">Abdul-Wakeel<br>Sokoya</a>
+    </header>
+    <a class="back" href="#gallery" id="s-back" data-cat="concepts"><svg aria-hidden="true" width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M16 5H1M5 1L1 5l4 4"/></svg><span>Concepts</span></a>
+    <div class="ghead" style="margin-top:12px">
+      <h2 id="s-title">Series</h2>
+      <p class="caps" id="s-count"></p>
+    </div>
+    <p class="s-note" id="s-note"></p>
+    <div class="grid" id="s-grid"></div>
+    <div class="s-next"><a class="btn" href="#series" id="s-next">Next concept</a></div>
+    <div class="legal" data-share-root data-share-series>
+      <p class="caps">© 2026 Abdul-Wakeel Sokoya. All rights reserved.</p>
+      <button class="share-btn" type="button" aria-expanded="false" data-share-toggle>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="11" cy="2.5" r="1.8"/><circle cx="3" cy="7" r="1.8"/><circle cx="11" cy="11.5" r="1.8"/><path d="M4.6 6.1l4.8-2.7M4.6 7.9l4.8 2.7"/></svg>Share
+      </button>
+      <div class="share-list" data-share-list></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="view light" aria-label="About">
+  <div class="wrap">
+    <header class="top">
+      <a class="burger" href="#menu" aria-label="Menu"><svg aria-hidden="true" width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M0 1h22M0 7h22M0 13h22"/></svg></a>
+      <a class="who caps" href="#menu">Abdul-Wakeel<br>Sokoya</a>
+    </header>
+    <div class="a-main">
+      <div class="a-photo" id="a-photo"><img src="img/about/me.jpg" alt="Portrait of Abdul-Wakeel Sokoya" onerror="this.parentNode.className='a-photo empty';this.parentNode.textContent='[Your photo]';"></div>
+      <div class="a-text">
+        <h2>About</h2>
+        <p>I'm Abdul-Wakeel Sokoya, a photographer based in Atlanta, Georgia, working across portraits, editorials, client work and my own concept shoots.</p>
+        <p>My path into photography wasn't the classic story of being handed a film camera as a kid. It started with my parents, who photographed so much of my childhood, a lot of it on film. I grew up looking through those prints and always loved the way they looked.</p>
+        <p>In college I found the Dispo app and spent two years using it to make memories with my friends. A year after graduating, I bought my first film camera, and after a layoff, I started taking pictures professionally for the first time.</p>
+        <p>Those family photos showed me how much a picture can hold. Now I'd love to do the same for you: whether it's a memory you want to keep, a portrait you'll hold onto for years, or a project or idea you want to bring to life. Tell me what you have in mind, and let's make something together.</p>
+        <a class="btn" href="#contact">Book a shoot</a>
+      </div>
+    </div>
+    <div class="legal">
+      <p class="caps">© 2026 Abdul-Wakeel Sokoya. All rights reserved.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="view light" aria-label="Contact">
+  <div class="wrap">
+    <header class="top">
+      <a class="burger" href="#menu" aria-label="Menu"><svg aria-hidden="true" width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M0 1h22M0 7h22M0 13h22"/></svg></a>
+      <a class="who caps" href="#menu">Abdul-Wakeel<br>Sokoya</a>
+    </header>
+    <div class="c-main">
+      <h2>Contact</h2>
+      <p>For bookings, collaborations and print enquiries, email <u>filmbyaws@gmail.com</u> or use the form below.</p>
+      <p>Instagram: <a href="https://www.instagram.com/awsokoya/" target="_blank" rel="noopener"><u>@awsokoya</u></a></p>
+      <p>Based in Atlanta, Georgia. Available for travel.</p>
+      <form id="c-form" novalidate>
+        <div><label for="f-name">Name</label><input id="f-name" class="field" type="text" name="name" autocomplete="name" required></div>
+        <div><label for="f-email">Email</label><input id="f-email" class="field" type="email" name="email" autocomplete="email" required></div>
+        <div><label for="f-msg">Message</label><textarea id="f-msg" class="field" name="message" rows="5" style="resize:vertical" required></textarea></div>
+        <div><button class="btn" type="submit">Send Message</button></div>
+        <p class="note" id="c-note" role="status"></p>
+      </form>
+    </div>
+    <div class="legal" data-share-root>
+      <p class="caps">© 2026 Abdul-Wakeel Sokoya. All rights reserved.</p>
+      <button class="share-btn" type="button" aria-expanded="false" data-share-toggle>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="11" cy="2.5" r="1.8"/><circle cx="3" cy="7" r="1.8"/><circle cx="11" cy="11.5" r="1.8"/><path d="M4.6 6.1l4.8-2.7M4.6 7.9l4.8 2.7"/></svg>Share
+      </button>
+      <div class="share-list" data-share-list></div>
+    </div>
+  </div>
+</section>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo"><button type="button" class="caps" id="lb-close">Close</button><img id="lb-img" alt=""></div>
+
+
+<script>
+(function(){
+  var P={
+    wraps:['img/wraps.jpg','Five women in head wraps standing in a line against a white wall'],
+    dragon:['img/dragon.jpg','Back view of a white tank top with a red dragon and sword print'],
+    polka:['img/polka.jpg','Portrait of a woman in a white polka-dot top against a red curtain'],
+    beanie:['img/beanie.jpg','Man in a beanie and clear glasses, side profile in warm light'],
+    moto:['img/moto.jpg','Man in a leather vest leaning on a black motorcycle beside a barn'],
+    brooklyn:['img/brooklyn.jpg','Woman in a navy Brooklyn top standing by an apartment window'],
+    blue:['img/blue.jpg','Close portrait with blue lashes and a lime dress at night'],
+    profile:['img/profile.jpg','Side profile of a man in a white tank against a grey wall'],
+    market:['img/market.jpg','Woman seated at a market stall holding a woven fan beside a box of plantains'],
+    melon:['img/melon.jpg','Woman with copper locs holding a phone on her shoulder in front of watermelons']
+  };
+  var CATS={
+    portraits:{label:'Portraits',set:['sydney','caffeine','cherry','bj','charlotte','kabir','laundromat'],caps:['Sydney','Caffeine and Octane','Cherry','BJ','Charlotte x Lucy','Kabir','Favour'],unit:' shoots'},
+    editorials:{label:'Editorials',set:['grandpa','bhm','owambe','rashid'],caps:['Foundation','In Formation','Owambe','Quiet Confidence, Loud Details'],unit:' editorials'},
+    client:{label:'Client Work',set:['saintondres','plusone','abstract','gsk','mifland'],caps:['Saint Ondres','Plus One','Abstract','God Save Kilo','Mifland'],unit:' projects'},
+    concepts:{label:'Concepts',set:['devon','guinness','game','offduty'],caps:['Back Catalog','Guinness x Arsenal','Behind the Eight Ball','Off Duty'],unit:' shoots'}
+  };
+  // Shoot pages. Concepts use photos already in img/. Editorials read from
+  // img/editorials/<slug>/01.jpg, 02.jpg ... (01 is the cover); a missing file shows a placeholder.
+  var SERIES={
+    wraps:{title:'Five Crowns',slug:'five-crowns',group:'concepts',photos:['wraps'],total:6},
+    devon:{title:'Back Catalog',slug:'devon',group:'concepts',files:7,note:'Devon is a musician, so we planned this one around a record store, digging through crates and letting the shop set the scene.'},
+    guinness:{title:'Guinness x Arsenal',slug:'guinness-x-arsenal',group:'concepts',files:14,note:'On a trip abroad to London, I knew Guinness was one of the most famous drinks in the UK, so why not pair it with my favorite team? Shot among Arsenal fans, one pint at a time.'},
+    game:{title:'Behind the Eight Ball',slug:'more-than-a-game',group:'concepts',files:8,note:'Inspired by a pool ad I came across, I wanted to recreate that feeling on film: a dim pool hall, green felt under hard light, and two players caught somewhere between the game and each other.'},
+    offduty:{title:'Off Duty',slug:'off-duty',group:'concepts',files:5,note:'Mina had just gotten her hair done and was feeling herself, so we stayed in and let her show it off. A magazine, a sofa, an unmade bed and nowhere to be.'},
+    market:{title:'Market Day',slug:'market-day',group:'concepts',photos:['market','melon'],total:2},
+    melon:{title:'Sweet Rind',slug:'sweet-rind',group:'concepts',photos:['melon','market'],total:6},
+    polka:{title:'Red Room',slug:'red-room',group:'concepts',photos:['polka'],total:6},
+    sydney:{title:'Sydney',slug:'sydney',group:'portraits',files:9,note:'Sydney and I decided to collaborate for the first time, and we met up at a local rooftop out in Atlanta, Georgia.'},
+    caffeine:{title:'Caffeine and Octane',slug:'caffeine-and-octane',group:'portraits',files:27,note:'I went out to Caffeine and Octane to try out my manual camera for the first time, and these are the shots I got.'},
+    cherry:{title:'Cherry',slug:'cherry',group:'portraits',files:9,note:'I was called in to shoot behind the scenes, and in between takes I took some portraits of my own. These are what came out of it. Shout out to 5K Frank.'},
+    bj:{title:'BJ',slug:'bj',group:'portraits',files:5,note:'BJ and I linked up for our first collaboration together, and these are the portraits that came out of it.'},
+    charlotte:{title:'Charlotte x Lucy',slug:'charlotte-x-lucy',group:'portraits',files:5,note:'A sister shoot with Charlotte, silver hair, and Lucy, dark hair, that was a long time in the making. We ran into plenty of technical difficulties along the way, but we still brought it to life.'},
+    kabir:{title:'Kabir',slug:'kabir',group:'portraits',files:6,note:'Kabir, an old childhood friend, was in town for a while, so we linked up to get some portraits in. It was the first time I got shots so good I didn’t need to edit or touch them up at all.'},
+    laundromat:{title:'Favour',slug:'laundromat',group:'portraits',files:10,note:'This laundromat shoot with Favour was mainly about getting a video out of it. Like on most of my video shoots, I took photos on the side, and these are the ones that came from it.'},
+    grandpa:{title:'Foundation',slug:'grandpa-bday',group:'editorials',files:6,note:'An editorial for my grandfather turning 80, showing that growing older is a beautiful thing, and that our elders are the foundation for the next generation.'},
+    bhm:{title:'In Formation',slug:'black-history-month',group:'editorials',files:11,note:'A self-directed editorial I made during Black History Month. “If they don\u2019t give you a seat at the table, bring a folding chair.” — Shirley Chisholm'},
+    owambe:{title:'Owambe',slug:'owambe-editorial',group:'editorials',files:6,note:'Shot during a video for Haus 419, the party group I photograph for. When we came across these girls in their geles, I put together a shot list on the spot, and from there we brought it to life.'},
+    rashid:{title:'Quiet Confidence, Loud Details',slug:'rashid-editorial',group:'editorials',files:3,note:'Rashid had a great outfit on that day, and on our way somewhere we stumbled on a spot that matched it perfectly. The setting, the timing and the look all lined up. Rashid is quietly confident, and here the loud details of his outfit did the talking.'},
+    saintondres:{title:'Saint Ondres',slug:'saint-ondres',group:'client',files:7,note:'Saint Ondres is a local Atlanta brand that takes a swimwear look and brings it to tank tops and T-shirts.'},
+    plusone:{title:'Plus One',slug:'plusone',group:'client',files:10,note:'Plus One is a local Atlanta brand founded and run by my cousin Kareem, and I’ve shot their last three rollouts. This one is especially close to me, because it’s a family affair.'},
+    abstract:{title:'Abstract',slug:'abstract',group:'client',files:11,note:'Abstract is another local Atlanta brand, and another family affair that’s close to my heart. This covers their Drip Repair rollout, along with some of the shots I did for them earlier in the year.'},
+    gsk:{title:'God Save Kilo',slug:'gsk-website',group:'client',files:3,note:'God Save Kilo is a Nigerian-founded brand based in the UK. These shots came from the shot list we created for a commercial ad we made for them this year.'},
+    mifland:{title:'Mifland',slug:'mifland',group:'client',files:4,note:'Mifland is an Atlanta brand that began in leather goods and has grown into apparel and everyday essentials. These images are a selection from my work on their fall campaign.'}
+  };
+  var GROUPS={portraits:{label:'Portraits',order:['sydney','caffeine','cherry','bj','charlotte','kabir','laundromat']},concepts:{label:'Concepts',order:['devon','guinness','game','offduty']},editorials:{label:'Editorials',order:['grandpa','bhm','owambe','rashid']},client:{label:'Client Work',order:['saintondres','plusone','abstract','gsk','mifland']}};
+  var series='guinness';
+  var SITE='https://filmbyaws.com';
+  var cat='concepts';
+
+  function pad(n){return (n<10?'0':'')+n;}
+  function seriesPhotos(k){
+    var sr=SERIES[k];
+    if(sr.files){var out=[];for(var i=1;i<=sr.files;i++)out.push(['img/shoots/'+sr.slug+'/'+pad(i)+'.jpg',sr.title+', photo '+i]);return out;}
+    var list=sr.photos.map(function(p){return P[p];});
+    while(list.length<sr.total)list.push(null);
+    return list;
+  }
+  function photoInto(box,src,alt,emptyText,onClick){
+    if(!src){box.className='ph empty';box.textContent=emptyText;return;}
+    box.className='ph';
+    var im=document.createElement('img');im.src=src;im.alt=alt;im.loading='lazy';
+    im.addEventListener('error',function(){box.className='ph empty';box.textContent=emptyText;});
+    if(onClick)im.addEventListener('click',onClick);
+    box.appendChild(im);
+  }
+
+  function renderGallery(){
+    var c=CATS[cat];
+    document.getElementById('g-title').textContent=c.label;
+    document.getElementById('g-count').textContent=pad(c.set.length)+(c.unit||' photographs');
+    var g=document.getElementById('g-grid'); g.innerHTML='';
+    c.set.forEach(function(k,i){
+      var f=document.createElement('figure');
+      var d=document.createElement('div');
+      var isSeries=!!(SERIES[k]&&SERIES[k].group===cat);
+      var cover=isSeries?(SERIES[k].cover?[SERIES[k].cover,SERIES[k].title+' cover']:seriesPhotos(k)[0]):P[k];
+      if(isSeries){f.className='go';photoInto(d,cover&&cover[0],cover&&cover[1],'['+SERIES[k].title+' cover]',function(){openSeries(k);});
+        d.style.cursor='pointer';d.addEventListener('click',function(e){if(e.target===d)openSeries(k);});}
+      else photoInto(d,P[k][0],P[k][1],'',function(){openLb(P[k][0],P[k][1]);});
+      var cap=document.createElement('figcaption'); cap.className='caps';
+      if(isSeries){var n=document.createElement('span');n.textContent=c.caps[i];var v=document.createElement('a');v.href='#series';v.textContent=cat==='concepts'?'View series':'View shoot';v.style.color='#6E6B66';v.addEventListener('click',function(e){e.preventDefault();openSeries(k);});cap.appendChild(n);cap.appendChild(v);}
+      else cap.textContent=c.caps[i];
+      f.appendChild(d); f.appendChild(cap); g.appendChild(f);
+    });
+    document.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.tab===cat));});
+    buildShares();
+  }
+
+  function renderSeries(){
+    var sr=SERIES[series], grp=GROUPS[sr.group];
+    document.getElementById('s-title').textContent=sr.title;
+    var back=document.getElementById('s-back'); back.dataset.cat=sr.group; back.querySelector('span').textContent=grp.label;
+    document.getElementById('s-note').textContent=sr.note?sr.note:sr.group==='editorials'?'[A line or two about this editorial: the team, the styling, where it was shot.]':sr.group==='client'?'[A line or two about this project: the brand, the brief, what was delivered.]':sr.group==='portraits'?'[A line or two about this shoot: who, where, the feel of it.]':'[A line or two about this concept: the idea, the styling, where it was shot.]';
+    var g=document.getElementById('s-grid'); g.innerHTML='';
+    var photos=seriesPhotos(series);
+    photos.forEach(function(p){
+      var f=document.createElement('figure'); var d=document.createElement('div');
+      photoInto(d,p&&p[0],p&&p[1],'[Photo from this shoot]',p?function(){openLb(p[0],p[1]);}:null);
+      f.appendChild(d); g.appendChild(f);
+    });
+    document.getElementById('s-count').textContent=pad(photos.length)+' photographs';
+    var order=grp.order, nx=order[(order.indexOf(series)+1)%order.length];
+    var nb=document.getElementById('s-next'); nb.textContent='Next: '+SERIES[nx].title; nb.dataset.next=nx; nb.parentNode.style.display=order.length>1?'':'none';
+    buildShares();
+  }
+  function openSeries(k){series=k;renderSeries();if(location.hash==='#series'){window.scrollTo(0,0);}else{location.hash='series';}}
+  document.getElementById('s-next').addEventListener('click',function(e){e.preventDefault();openSeries(this.dataset.next);});
+
+  function shareLinks(path,title){
+    var u=encodeURIComponent(SITE+path), t=encodeURIComponent(title);
+    return [
+      ['Share to Facebook','https://www.facebook.com/sharer/sharer.php?u='+u],
+      ['Share to Twitter','https://twitter.com/intent/tweet?url='+u+'&text='+t],
+      ['Post to Tumblr','https://www.tumblr.com/widgets/share/tool?canonicalUrl='+u+'&title='+t],
+      ['Pin it','https://www.pinterest.com/pin/create/button/?url='+u+'&description='+t]
+    ];
+  }
+  function buildShares(){
+    document.querySelectorAll('[data-share-root]').forEach(function(root){
+      var inContact=!!root.closest('#contact');
+      var inSeries=root.hasAttribute('data-share-series');
+      var links=inContact?shareLinks('/#contact','Abdul-Wakeel Sokoya — Photographer, Atlanta')
+               :inSeries?shareLinks('/#series',SERIES[series].title+' — Abdul-Wakeel Sokoya, Photographer')
+               :shareLinks('/#gallery',CATS[cat].label+' — Abdul-Wakeel Sokoya, Photographer');
+      var list=root.querySelector('[data-share-list]'); list.innerHTML='';
+      links.forEach(function(l){var a=document.createElement('a');a.href=l[1];a.target='_blank';a.rel='noopener';a.textContent=l[0];list.appendChild(a);});
+    });
+  }
+  document.querySelectorAll('[data-share-toggle]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var list=btn.parentNode.querySelector('[data-share-list]');
+      var open=!list.classList.contains('open');
+      list.classList.toggle('open',open); btn.setAttribute('aria-expanded',String(open));
+    });
+  });
+
+  document.querySelectorAll('[data-tab]').forEach(function(b){
+    b.addEventListener('click',function(){cat=b.dataset.tab;renderGallery();});
+  });
+  document.querySelectorAll('[data-cat]').forEach(function(a){
+    a.addEventListener('click',function(){cat=a.dataset.cat;renderGallery();});
+  });
+
+  // line-through on tap: show the line, then navigate
+  document.querySelectorAll('[data-strike]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(a.classList.contains('hit'))return;
+      e.preventDefault(); a.classList.add('hit');
+      var h=a.getAttribute('href');
+      setTimeout(function(){a.classList.remove('hit');location.hash=h;},380);
+    });
+  });
+
+  // tiles: on touch, flash the hover state before opening
+  document.querySelectorAll('[data-tile]').forEach(function(t){
+    t.addEventListener('click',function(e){
+      if(!window.matchMedia('(hover: none)').matches||t.classList.contains('hit'))return;
+      e.preventDefault();t.classList.add('hit');
+      setTimeout(function(){t.classList.remove('hit');location.hash='gallery';},420);
+    });
+  });
+
+  // lightbox
+  var lb=document.getElementById('lb'), lbi=document.getElementById('lb-img');
+  function openLb(src,alt){lbi.src=src;lbi.alt=alt;lb.classList.add('open');}
+  function closeLb(){lb.classList.remove('open');}
+  lb.addEventListener('click',closeLb);
+
+  // contact form: sends to filmbyaws@gmail.com through FormSubmit
+  var FORM_URL='https://formsubmit.co/ajax/filmbyaws@gmail.com';
+  document.getElementById('c-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var note=document.getElementById('c-note');
+    var btn=this.querySelector('button[type=submit]');
+    var name=document.getElementById('f-name').value.trim();
+    var email=document.getElementById('f-email').value.trim();
+    var msg=document.getElementById('f-msg').value.trim();
+    if(!name||!email||!msg){note.textContent='Please fill in your name, email and message.';return;}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){note.textContent='Please enter a valid email address.';return;}
+    btn.disabled=true;note.textContent='Sending\u2026';
+    var form=this;
+    fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({name:name,email:email,message:msg,_subject:'New message from your website',_replyto:email,_template:'table',_captcha:'false'})})
+      .then(function(r){if(!r.ok)throw new Error();return r.json();})
+      .then(function(d){if(d&&(d.success===false||d.success==='false'))throw new Error();
+        form.reset();note.textContent='Thank you, your message has been sent. I\u2019ll get back to you soon.';})
+      .catch(function(){note.textContent='Sorry, that didn\u2019t go through. Please email filmbyaws@gmail.com directly.';})
+      .then(function(){btn.disabled=false;});
+  });
+
+  // routing
+  var VIEWS=['home','menu','gallery','series','about','contact'];
+  function route(){
+    var h=(location.hash||'').replace('#','');
+    if(VIEWS.indexOf(h)<0)h='home';
+    VIEWS.forEach(function(v){var el=document.getElementById(v);var on=v===h;el.classList.toggle('on',on);el.classList.toggle('fade',on);});
+    document.querySelectorAll('.share-list.open').forEach(function(l){l.classList.remove('open');});
+    closeLb();
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);
+  renderGallery();
+  renderSeries();
+  route();
+})();
+</script>
+</body>
+</html>
