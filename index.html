@@ -41,6 +41,15 @@ img{display:block}
   #home .burger{left:40px;top:32px}
 }
 
+/* home contact */
+#home .h-contact{display:flex;flex-wrap:wrap;gap:10px 22px;margin:6px 0 0;font-size:11px;letter-spacing:.12em;color:#D6D3CD}
+#home .h-contact a{display:inline-flex;align-items:center;gap:8px;padding:4px 0;transition:color .3s}
+#home .h-contact a:hover{color:#fff}
+#home .h-contact svg{flex:none}
+@media (min-width:900px){
+  #home .h-contact{position:absolute;right:0;bottom:4px;margin:0;font-size:12px;gap:28px}
+}
+
 /* MENU (work) */
 #menu{background:#0E0E0E;min-height:100vh}
 #menu{overflow-x:hidden}
@@ -163,6 +172,7 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
   <div class="name">
     <p class="sub caps">Photographer — Atlanta, Georgia</p>
     <h1 class="caps"><a class="strike" href="#menu" data-strike>Abdul-Wakeel</a><br><a class="strike" href="#contact" data-strike>Sokoya</a></h1>
+    <p class="h-contact"><a href="https://www.instagram.com/awsokoya/" target="_blank" rel="noopener"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="0.6" y="0.6" width="16.8" height="16.8" rx="4.6"/><circle cx="9" cy="9" r="3.9"/><circle cx="13.7" cy="4.3" r="0.7" fill="currentColor" stroke="none"/></svg>@awsokoya</a><a href="mailto:filmbyaws@gmail.com"><svg aria-hidden="true" width="15" height="12" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="0.6" y="0.6" width="16.8" height="12.8"/><path d="M1 1l8 6.5L17 1"/></svg>filmbyaws@gmail.com</a></p>
   </div>
 </section>
 
