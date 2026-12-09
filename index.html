@@ -50,6 +50,13 @@ img{display:block}
   #home .h-contact{position:absolute;right:0;bottom:4px;margin:0;font-size:12px;gap:28px}
 }
 
+/* dropdown menu */
+.dd{position:absolute;z-index:60;min-width:220px;padding:10px 0;background:rgba(14,14,14,.96);color:#F2F0EC;box-shadow:0 18px 50px rgba(0,0,0,.35);opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.dd.open{opacity:1;transform:none;pointer-events:auto}
+.dd a{display:block;padding:12px 24px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#C9C6C0;transition:color .2s,background .2s}
+.dd a:hover,.dd a:focus-visible{color:#F2F0EC;background:rgba(242,240,236,.08);outline:none}
+.dd hr{border:0;border-top:1px solid #2E2D2B;margin:8px 24px}
+
 /* MENU (work) */
 #menu{background:#0E0E0E;min-height:100vh}
 #menu{overflow-x:hidden}
@@ -320,6 +327,17 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
   </div>
 </section>
 
+<nav class="dd" id="dd" aria-label="Site menu">
+  <a href="#gallery" data-cat="portraits">Portraits</a>
+  <a href="#gallery" data-cat="editorials">Editorials</a>
+  <a href="#gallery" data-cat="client">Client Work</a>
+  <a href="#gallery" data-cat="concepts">Concepts</a>
+  <hr>
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+</nav>
+
 <div id="lb" role="dialog" aria-modal="true" aria-label="Photo"><button type="button" class="caps" id="lb-close">Close</button><img id="lb-img" alt=""></div>
 
 
@@ -517,6 +535,25 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
       .then(function(){btn.disabled=false;});
   });
 
+  // dropdown menu from the top-left icon (falls back to #menu without script)
+  var dd=document.getElementById('dd'), ddBtn=null;
+  function closeDd(){dd.classList.remove('open');if(ddBtn)ddBtn.setAttribute('aria-expanded','false');ddBtn=null;}
+  document.querySelectorAll('.burger').forEach(function(b){
+    b.setAttribute('aria-haspopup','true');b.setAttribute('aria-expanded','false');
+    b.addEventListener('click',function(e){
+      e.preventDefault();e.stopPropagation();
+      if(ddBtn===b){closeDd();return;}
+      closeDd();
+      var r=b.getBoundingClientRect();
+      dd.style.left=(r.left+window.scrollX)+'px';
+      dd.style.top=(r.bottom+window.scrollY+4)+'px';
+      dd.classList.add('open');ddBtn=b;b.setAttribute('aria-expanded','true');
+    });
+  });
+  document.addEventListener('click',function(e){if(ddBtn&&!dd.contains(e.target))closeDd();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDd();});
+  dd.addEventListener('click',function(e){if(e.target.tagName==='A')closeDd();});
+
   // routing
   var VIEWS=['home','menu','gallery','series','about','contact'];
   function route(){
@@ -525,6 +562,7 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
     VIEWS.forEach(function(v){var el=document.getElementById(v);var on=v===h;el.classList.toggle('on',on);el.classList.toggle('fade',on);});
     document.querySelectorAll('.share-list.open').forEach(function(l){l.classList.remove('open');});
     closeLb();
+    closeDd();
     window.scrollTo(0,0);
   }
   window.addEventListener('hashchange',route);
