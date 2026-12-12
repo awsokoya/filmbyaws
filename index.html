@@ -88,7 +88,9 @@ img{display:block}
 .dark-foot{border-top:1px solid #2E2D2B;padding:24px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:10px;letter-spacing:.16em;color:#A8A59F;text-align:center}
 
 /* LIGHT PAGES */
-.light{background:#F2F0EC;color:#0E0E0E;min-height:100vh}
+.light{background:#B9A3E3;color:#0E0E0E;min-height:100vh}
+.light .tabs,.light .contact-block{border-color:rgba(14,14,14,.18)}
+.light .tabs button,.light .ghead p,.light .label,.light .legal p,.light .grid figcaption a{color:#3A3348 !important}
 .wrap{max-width:1180px;margin:0 auto;padding:16px 20px 56px}
 @media (min-width:900px){.wrap{padding:28px 56px 88px}}
 .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-left:-12px}
@@ -114,6 +116,82 @@ img{display:block}
 .grid .ph{aspect-ratio:4/5;background:#DAD7D1;overflow:hidden}
 .grid img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
 .grid figcaption{font-size:11px;letter-spacing:.14em;color:#3F3D3A}
+/* Portraits collage */
+.grid.collage{display:flex;flex-direction:column;align-items:stretch;gap:0;max-width:1100px;margin:0 auto;padding-bottom:24px}
+.grid.collage figure{position:relative;width:70%;margin:0 0 -18px 4%;transform:rotate(var(--r,0deg));transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;z-index:1}
+.grid.collage figure:nth-child(even){width:60%;margin-left:auto;margin-right:3%}
+.grid.collage figure:nth-child(3n){width:54%;margin-left:14%}
+.grid.collage figure:nth-child(1){--r:-2.2deg}.grid.collage figure:nth-child(2){--r:1.8deg}.grid.collage figure:nth-child(3){--r:-1deg}.grid.collage figure:nth-child(4){--r:2.4deg}.grid.collage figure:nth-child(5){--r:-1.8deg}.grid.collage figure:nth-child(6){--r:1.2deg}.grid.collage figure:nth-child(7){--r:-2.6deg}
+.grid.collage .ph{background:#F2F0EC;padding:8px 8px 0;box-shadow:0 14px 34px rgba(30,20,50,.22)}
+.grid.collage .ph img{aspect-ratio:4/5;display:block}
+.grid.collage figcaption{background:#F2F0EC;margin-top:-10px;padding:10px 10px 12px;box-shadow:0 14px 34px rgba(30,20,50,.22);clip-path:inset(0 -40px -40px -40px)}
+.grid.collage .num{position:absolute;top:-22px;left:-6px;z-index:2;font-size:44px;font-weight:300;line-height:1;letter-spacing:-.04em;color:#0E0E0E;pointer-events:none}
+.grid.collage figure:nth-child(even) .num{left:auto;right:-6px}
+.grid.collage .cnt{font-variant-numeric:tabular-nums;color:#6E6B66}
+.grid.collage figure:hover,.grid.collage figure.live{transform:rotate(0deg) scale(1.03);z-index:5}
+.collage-hint{margin:-8px 0 36px;font-size:10px;letter-spacing:.2em;color:#3A3348;text-transform:uppercase}
+@media (min-width:900px){
+  .grid.collage{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:start;column-gap:28px;row-gap:0}
+  .grid.collage figure,.grid.collage figure:nth-child(n){width:auto;margin:0}
+  .grid.collage figure:nth-child(1){grid-column:1/6}
+  .grid.collage figure:nth-child(2){grid-column:8/12;margin-top:160px}
+  .grid.collage figure:nth-child(3){grid-column:3/7;margin-top:-60px}
+  .grid.collage figure:nth-child(4){grid-column:9/13;margin-top:40px}
+  .grid.collage figure:nth-child(5){grid-column:1/5;margin-top:-30px}
+  .grid.collage figure:nth-child(6){grid-column:6/11;margin-top:120px}
+  .grid.collage figure:nth-child(7){grid-column:2/7;margin-top:-80px}
+  .grid.collage .num{font-size:64px;top:-34px}
+}
+@media (prefers-reduced-motion:reduce){.grid.collage figure{transition:none}}
+#gallery{overflow-x:clip}
+.grid.mode-ed,.grid.mode-strip,.grid.mode-stack{display:block;max-width:none;justify-items:stretch}
+.grid.mode-strip .fr{width:auto}
+/* Editorials: magazine index */
+.ed-list{border-top:1px solid rgba(14,14,14,.25)}
+.ed-row{display:grid;grid-template-columns:34px 1fr;align-items:baseline;gap:4px 12px;padding:22px 0;border-bottom:1px solid rgba(14,14,14,.25);color:#0E0E0E;transition:opacity .35s}
+.ed-n{font-size:11px;letter-spacing:.2em;color:#3A3348}
+.ed-t{font-size:30px;font-weight:300;letter-spacing:-.02em;line-height:1.05;transition:transform .45s cubic-bezier(.2,.7,.2,1),font-style .2s}
+.ed-c{grid-column:2;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#3A3348}
+.ed-thumb{grid-column:1/-1;width:100%;aspect-ratio:3/2;object-fit:cover;margin-top:14px;display:block}
+.ed-float{position:fixed;left:0;top:0;width:280px;aspect-ratio:4/5;object-fit:cover;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) rotate(-3deg) scale(.9);transition:opacity .25s,transform .35s;box-shadow:0 20px 50px rgba(20,10,40,.35)}
+.ed-float.on{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1)}
+@media (hover:hover){
+  .ed-thumb{display:none}
+  .ed-list:hover .ed-row{opacity:.35}
+  .ed-list .ed-row:hover{opacity:1}
+  .ed-row:hover .ed-t{transform:translateX(18px);font-style:italic}
+}
+@media (min-width:900px){.ed-row{grid-template-columns:70px 1fr auto;padding:26px 0}.ed-t{font-size:64px}.ed-c{grid-column:auto;align-self:center}}
+/* Client Work: film strip */
+.strip-wrap{position:relative;margin:0 calc(50% - 50vw)}
+.strip{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;background:#141414;padding:30px 0;cursor:grab;scrollbar-width:none;
+  background-image:radial-gradient(circle,#B9A3E3 0 4px,transparent 4.5px),radial-gradient(circle,#B9A3E3 0 4px,transparent 4.5px);
+  background-size:22px 14px;background-position:0 6px,0 calc(100% - 6px);background-repeat:repeat-x;background-attachment:local}
+.strip::-webkit-scrollbar{display:none}
+.strip.drag{cursor:grabbing;scroll-snap-type:none}
+.strip .fr{flex:0 0 auto;scroll-snap-align:center;margin:0;padding:0 14px;border-right:1px solid #2A2A2A;display:flex;flex-direction:column;gap:8px}
+.strip .fr:first-child{margin-left:6vw}.strip .fr:last-child{margin-right:6vw}
+.strip .edge{display:flex;justify-content:space-between;font-size:9px;letter-spacing:.24em;color:#E8A33D;font-weight:600}
+.strip img{height:300px;width:auto;aspect-ratio:4/5;object-fit:cover;display:block;cursor:pointer;filter:saturate(.9);transition:filter .4s,transform .5s cubic-bezier(.2,.7,.2,1)}
+.strip .fr:hover img{filter:saturate(1.1);transform:scale(1.02)}
+.strip .ft{display:flex;justify-content:space-between;gap:10px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#F2F0EC}
+.strip .ft span:last-child{color:#8F8A85}
+.strip-nav{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+.strip-nav button{width:44px;height:44px;border:1px solid #0E0E0E;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;transition:background .3s,color .3s}
+.strip-nav button:hover{background:#0E0E0E;color:#F2F0EC}
+@media (min-width:900px){.strip{padding:34px 0}.strip img{height:440px}}
+/* Concepts: stacked cards */
+.stack{position:relative;padding-bottom:10px}
+.card{position:sticky;display:block;height:64vh;min-height:380px;margin-bottom:22vh;overflow:hidden;background:#0E0E0E;color:#F2F0EC;cursor:pointer;box-shadow:0 -12px 40px rgba(20,10,40,.28)}
+.card:last-child{margin-bottom:0}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover img{transform:scale(1.04)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.6),transparent 45%)}
+.card .cn{position:absolute;top:16px;left:18px;z-index:1;font-size:11px;letter-spacing:.24em}
+.card .ct{position:absolute;left:18px;right:18px;bottom:18px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.card h3{margin:0;font-size:34px;font-weight:300;letter-spacing:-.02em;line-height:1}
+.card .cv{font-size:10px;letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+@media (min-width:900px){.card{height:78vh}.card h3{font-size:72px}.card .cn,.card .ct{left:32px;right:32px}.card .ct{bottom:30px}}
 
 .contact-block{margin-top:56px;padding-top:32px;border-top:1px solid #D4D1CB;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
 .label{margin:0;font-size:11px;letter-spacing:.24em;color:#6E6B66}
@@ -162,6 +240,10 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
 /* series pages show each photo uncropped */
 #s-grid .ph{aspect-ratio:auto;background:transparent}
 #s-grid img{height:auto}
+#s-grid{display:block;columns:1;column-gap:12px;max-width:520px;margin:0 auto}
+#s-grid figure{width:100%;margin:0 0 12px;break-inside:avoid;gap:6px}
+#s-grid img{display:block}
+@media (min-width:700px){#s-grid{columns:2;max-width:900px;column-gap:16px}#s-grid figure{margin-bottom:16px}}
 
 /* LIGHTBOX */
 #lb{position:fixed;inset:0;background:rgba(10,10,10,.96);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
@@ -228,6 +310,7 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
       <h2 id="g-title">Concepts</h2>
       <p class="caps" id="g-count">04 photographs</p>
     </div>
+    <p class="collage-hint" id="g-hint" hidden></p>
     <div class="grid" id="g-grid"></div>
 
     <section class="contact-block" aria-label="Contact">
@@ -287,10 +370,9 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
       <div class="a-photo" id="a-photo"><img src="img/about/me.jpg" alt="Portrait of Abdul-Wakeel Sokoya" onerror="this.parentNode.className='a-photo empty';this.parentNode.textContent='[Your photo]';"></div>
       <div class="a-text">
         <h2>About</h2>
-        <p>I'm Abdul-Wakeel Sokoya, a photographer based in Atlanta, Georgia, working across portraits, editorials, client work and my own concept shoots.</p>
-        <p>My path into photography wasn't the classic story of being handed a film camera as a kid. It started with my parents, who photographed so much of my childhood, a lot of it on film. I grew up looking through those prints and always loved the way they looked.</p>
-        <p>In college I found the Dispo app and spent two years using it to make memories with my friends. A year after graduating, I bought my first film camera, and after a layoff, I started taking pictures professionally for the first time.</p>
-        <p>Those family photos showed me how much a picture can hold. Now I'd love to do the same for you: whether it's a memory you want to keep, a portrait you'll hold onto for years, or a project or idea you want to bring to life. Tell me what you have in mind, and let's make something together.</p>
+        <p>I’m Abdul-Wakeel Sokoya, an Atlanta-based photographer and creative director working exclusively on film. My work centers on editorials, concepts and portraits: images built with intention.</p>
+        <p>I’ve always believed film demands absolute precision. The margin for error is small, and there’s no endless reshooting to fall back on, so the responsibility sits with me to deliver every time. That’s exactly why I choose it. When every frame is a decision, every image carries more weight. On film, a picture simply means more.</p>
+        <p>Beyond editorial work, I collaborate with brands, artists and collectives on campaigns, events and creative projects. Whatever you have in mind, let’s bring your vision to life.</p>
         <a class="btn" href="#contact">Book a shoot</a>
       </div>
     </div>
@@ -360,7 +442,7 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
   var CATS={
     portraits:{label:'Portraits',set:['sydney','caffeine','cherry','bj','charlotte','kabir','laundromat'],caps:['Sydney','Caffeine and Octane','Cherry','BJ','Charlotte x Lucy','Kabir','Favour'],unit:' shoots'},
     editorials:{label:'Editorials',set:['grandpa','bhm','owambe','rashid','elegance'],caps:['Foundation','In Formation','Owambe','Quiet Confidence, Loud Details','Unapologetic Elegance'],unit:' editorials'},
-    client:{label:'Client Work',set:['saintondres','plusone','abstract','gsk','mifland','haus419'],caps:['Saint Ondres','Plus One','Abstract','God Save Kilo','Mifland','Haus 419'],unit:' projects'},
+    client:{label:'Client Work',set:['haus419','abstract','plusone','gsk','mifland','saintondres'],caps:['Haus 419','Abstract','Plus One','God Save Kilo','Mifland','Saint Ondres'],unit:' projects'},
     concepts:{label:'Concepts',set:['devon','guinness','game','offduty'],caps:['Back Catalog','Guinness x Arsenal','Behind the Eight Ball','Off Duty'],unit:' shoots'}
   };
   // Shoot pages. Concepts use photos already in img/. Editorials read from
@@ -393,7 +475,7 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
     gsk:{title:'God Save Kilo',slug:'gsk-website',group:'client',files:3,note:'God Save Kilo is a Nigerian-founded brand based in the UK. These shots came from the shot list we created for a commercial ad we made for them this year.'},
     mifland:{title:'Mifland',slug:'mifland',group:'client',files:4,note:'Mifland is an Atlanta brand that began in leather goods and has grown into apparel and everyday essentials. These images are a selection from my work on their fall campaign.'}
   };
-  var GROUPS={portraits:{label:'Portraits',order:['sydney','caffeine','cherry','bj','charlotte','kabir','laundromat']},concepts:{label:'Concepts',order:['devon','guinness','game','offduty']},editorials:{label:'Editorials',order:['grandpa','bhm','owambe','rashid','elegance']},client:{label:'Client Work',order:['saintondres','plusone','abstract','gsk','mifland','haus419']}};
+  var GROUPS={portraits:{label:'Portraits',order:['sydney','caffeine','cherry','bj','charlotte','kabir','laundromat']},concepts:{label:'Concepts',order:['devon','guinness','game','offduty']},editorials:{label:'Editorials',order:['grandpa','bhm','owambe','rashid','elegance']},client:{label:'Client Work',order:['haus419','abstract','plusone','gsk','mifland','saintondres']}};
   var series='guinness';
   var SITE='https://filmbyaws.com';
   var cat='concepts';
@@ -415,11 +497,97 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
     box.appendChild(im);
   }
 
+  var flips=[];
+  function stopFlips(){flips.forEach(function(f){f();});flips=[];}
+  var canHover=window.matchMedia('(hover:hover)').matches;
+  function addFlip(f,k,i){
+    var photos=seriesPhotos(k), im=f.querySelector('img'), n=photos.length, idx=0, iv=null;
+    var num=document.createElement('span');num.className='num';num.textContent=pad(i+1);f.appendChild(num);
+    var cnt=document.createElement('span');cnt.className='cnt';cnt.textContent='1 / '+n;
+    var cap=f.querySelector('figcaption');cap.replaceChild(cnt,cap.lastChild);
+    if(!im||n<2)return;
+    function show(j){var pre=new Image();pre.onload=function(){if(iv||j===0){im.src=photos[j][0];cnt.textContent=(j+1)+' / '+n;}};pre.src=photos[j][0];}
+    function start(){if(iv)return;f.classList.add('live');iv=setInterval(function(){idx=(idx+1)%n;show(idx);},850);}
+    function stop(){if(!iv)return;clearInterval(iv);iv=null;f.classList.remove('live');idx=0;show(0);}
+    if(canHover){f.addEventListener('mouseenter',start);f.addEventListener('mouseleave',stop);flips.push(stop);}
+    else if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){e.intersectionRatio>.7?start():stop();});},{threshold:[0,.7]});
+      io.observe(f);flips.push(function(){io.disconnect();stop();});
+    }
+  }
+
+  function coverOf(k){var sr=SERIES[k];return sr.cover?[sr.cover,sr.title+' cover']:seriesPhotos(k)[0];}
+  var edFloat=null;
+  var BUILD={
+    ed:function(c,g){
+      var list=document.createElement('div');list.className='ed-list';
+      if(canHover&&!edFloat){edFloat=document.createElement('img');edFloat.className='ed-float';edFloat.alt='';document.body.appendChild(edFloat);
+        document.addEventListener('mousemove',function(e){edFloat.style.left=(e.clientX+170)+'px';edFloat.style.top=e.clientY+'px';});}
+      c.set.forEach(function(k,i){
+        var cv=coverOf(k),a=document.createElement('a');a.className='ed-row';a.href='#series';
+        a.innerHTML='<span class="ed-n"></span><span class="ed-t"></span><span class="ed-c"></span>';
+        a.children[0].textContent=pad(i+1);a.children[1].textContent=c.caps[i];a.children[2].textContent=pad(seriesPhotos(k).length)+' photographs';
+        var th=document.createElement('img');th.className='ed-thumb';th.src=cv[0];th.alt=cv[1];th.loading='lazy';a.appendChild(th);
+        a.addEventListener('click',function(e){e.preventDefault();if(edFloat)edFloat.classList.remove('on');openSeries(k);});
+        if(edFloat){a.addEventListener('mouseenter',function(){edFloat.src=cv[0];edFloat.classList.add('on');});
+          a.addEventListener('mouseleave',function(){edFloat.classList.remove('on');});}
+        list.appendChild(a);
+      });
+      if(edFloat)flips.push(function(){edFloat.classList.remove('on');});
+      g.appendChild(list);
+    },
+    strip:function(c,g){
+      var w=document.createElement('div');w.className='strip-wrap';
+      var st=document.createElement('div');st.className='strip';
+      c.set.forEach(function(k,i){
+        var cv=coverOf(k),f=document.createElement('figure');f.className='fr';
+        f.innerHTML='<div class="edge"><span>AWS 400</span><span></span></div><img alt="" loading="lazy" draggable="false"><figcaption class="ft"><span></span><span></span></figcaption>';
+        f.querySelector('.edge span:last-child').textContent='\u25B8 '+pad(i+1)+'A';
+        var im=f.querySelector('img');im.src=cv[0];im.alt=cv[1];
+        f.querySelector('.ft span').textContent=c.caps[i];f.querySelector('.ft span:last-child').textContent=pad(seriesPhotos(k).length)+' frames';
+        im.addEventListener('click',function(){if(!st.dataset.moved)openSeries(k);});
+        st.appendChild(f);
+      });
+      var down=false,sx=0,sl=0;
+      st.addEventListener('mousedown',function(e){down=true;sx=e.pageX;sl=st.scrollLeft;delete st.dataset.moved;});
+      window.addEventListener('mousemove',function(e){if(!down)return;var dx=e.pageX-sx;if(Math.abs(dx)>5){st.dataset.moved='1';st.classList.add('drag');}st.scrollLeft=sl-dx;});
+      window.addEventListener('mouseup',function(){if(!down)return;down=false;st.classList.remove('drag');setTimeout(function(){delete st.dataset.moved;},50);});
+      w.appendChild(st);
+      var nav=document.createElement('div');nav.className='strip-nav';
+      [['Previous','M16 5H1M5 1L1 5l4 4',-1],['Next','M0 5h15M11 1l4 4-4 4',1]].forEach(function(b){
+        var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-label',b[0]);
+        bt.innerHTML='<svg aria-hidden="true" width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="'+b[1]+'"/></svg>';
+        bt.addEventListener('click',function(){st.scrollBy({left:b[2]*Math.min(st.clientWidth*.7,520),behavior:'smooth'});});
+        nav.appendChild(bt);
+      });
+      g.appendChild(w);g.appendChild(nav);
+    },
+    stack:function(c,g){
+      var stk=document.createElement('div');stk.className='stack';
+      c.set.forEach(function(k,i){
+        var cv=coverOf(k),a=document.createElement('a');a.className='card';a.href='#series';a.style.top=(70+i*22)+'px';
+        a.innerHTML='<img alt="" loading="lazy"><span class="cn"></span><div class="ct"><h3></h3><span class="cv">View series \u2192</span></div>';
+        a.querySelector('img').src=cv[0];a.querySelector('img').alt=cv[1];
+        a.querySelector('.cn').textContent=pad(i+1)+' / '+pad(c.set.length);a.querySelector('h3').textContent=c.caps[i];
+        a.addEventListener('click',function(e){e.preventDefault();openSeries(k);});
+        stk.appendChild(a);
+      });
+      g.appendChild(stk);
+    }
+  };
+  var HINTS={ed:canHover?'Hover a title to preview it. Click to open.':'Tap a title to open it.',strip:canHover?'Drag the roll or use the arrows. Click a frame to open it.':'Swipe through the roll. Tap a frame to open it.',stack:'Scroll to flip through the stack. Tap a card to open it.'};
+
   function renderGallery(){
     var c=CATS[cat];
+    stopFlips();
+    var collage=cat==='portraits';
     document.getElementById('g-title').textContent=c.label;
     document.getElementById('g-count').textContent=pad(c.set.length)+(c.unit||' photographs');
     var g=document.getElementById('g-grid'); g.innerHTML='';
+    var mode={editorials:'ed',client:'strip',concepts:'stack'}[cat];
+    g.className='grid'+(collage?' collage':'')+(mode?' mode-'+mode:'');
+    var hint=document.getElementById('g-hint');hint.hidden=!(collage||mode);hint.textContent=mode?HINTS[mode]:canHover?'Hover to flip through each shoot. Click to open it.':'Each shoot flips through as you scroll. Tap to open it.';
+    if(mode){BUILD[mode](c,g);document.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.tab===cat));});buildShares();return;}
     c.set.forEach(function(k,i){
       var f=document.createElement('figure');
       var d=document.createElement('div');
@@ -432,6 +600,7 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
       if(isSeries){var n=document.createElement('span');n.textContent=c.caps[i];var v=document.createElement('a');v.href='#series';v.textContent=cat==='concepts'?'View series':'View shoot';v.style.color='#6E6B66';v.addEventListener('click',function(e){e.preventDefault();openSeries(k);});cap.appendChild(n);cap.appendChild(v);}
       else cap.textContent=c.caps[i];
       f.appendChild(d); f.appendChild(cap); g.appendChild(f);
+      if(collage&&isSeries)addFlip(f,k,i);
     });
     document.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.tab===cat));});
     buildShares();
