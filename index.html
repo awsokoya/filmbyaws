@@ -257,6 +257,7 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
 #lb button{position:absolute;top:12px;right:12px;width:48px;height:48px;color:#F2F0EC;font-size:12px;letter-spacing:.2em}
 .preview-tag{position:fixed;right:10px;bottom:10px;z-index:40;background:rgba(14,14,14,.82);color:#F2F0EC;font-size:10px;letter-spacing:.14em;padding:6px 10px;text-transform:uppercase;pointer-events:none}
 </style>
+<script src="https://web3forms.com/client/script.js" async defer></script>
 </head>
 <body>
 
@@ -404,6 +405,8 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
         <div><label for="f-name">Name</label><input id="f-name" class="field" type="text" name="name" autocomplete="name" required></div>
         <div><label for="f-email">Email</label><input id="f-email" class="field" type="email" name="email" autocomplete="email" required></div>
         <div><label for="f-msg">Message</label><textarea id="f-msg" class="field" name="message" rows="5" style="resize:vertical" required></textarea></div>
+        <input type="checkbox" name="botcheck" id="f-bot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+        <div class="h-captcha" data-captcha="true"></div>
         <div><button class="btn" type="submit">Send Message</button></div>
         <p class="note" id="c-note" role="status"></p>
       </form>
@@ -701,12 +704,15 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
   document.getElementById('c-form').addEventListener('submit',function(e){
     e.preventDefault();
     var note=document.getElementById('c-note');
-    var btn=this.querySelector('button[type=submit]');
+    var btn=this.querySelector('button[type=submit]'), form0=this;
     var name=document.getElementById('f-name').value.trim();
     var email=document.getElementById('f-email').value.trim();
     var msg=document.getElementById('f-msg').value.trim();
     if(!name||!email||!msg){note.textContent='Please fill in your name, email and message.';return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){note.textContent='Please enter a valid email address.';return;}
+    if(document.getElementById('f-bot').checked){form0.reset();note.textContent='Thank you, your message has been sent. I\u2019ll get back to you soon.';return;}
+    var capEl=this.querySelector('[name="h-captcha-response"]'), cap=capEl?capEl.value:'';
+    if(capEl&&!cap){note.textContent='Please tick the box to show you\u2019re not a robot.';return;}
     btn.disabled=true;note.textContent='Sending\u2026';
     var form=this;
     var ctl=window.AbortController?new AbortController():null, timer=ctl?setTimeout(function(){ctl.abort();},60000):null;
@@ -718,10 +724,10 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
       note.appendChild(a);note.appendChild(document.createTextNode(' (your message is already filled in).'));
     }
     fetch(FORM_URL,{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({access_key:FORM_KEY,subject:'New message from your website',from_name:'filmbyaws.com',name:name,email:email,message:msg,botcheck:''})})
+      body:JSON.stringify({access_key:FORM_KEY,subject:'New message from your website',from_name:'filmbyaws.com',name:name,email:email,message:msg,'h-captcha-response':cap})})
       .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
       .then(function(d){if(d&&(d.success===false||d.success==='false'))throw new Error(d.message||'not sent');
-        form.reset();note.textContent='Thank you, your message has been sent. I\u2019ll get back to you soon.';})
+        form.reset();if(window.hcaptcha)try{hcaptcha.reset();}catch(e){}note.textContent='Thank you, your message has been sent. I\u2019ll get back to you soon.';})
       .catch(function(err){if(window.console)console.warn('Contact form:',err&&err.message);fallback();})
       .then(function(){if(timer)clearTimeout(timer);btn.disabled=false;});
   });
