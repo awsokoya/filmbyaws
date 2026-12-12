@@ -696,8 +696,8 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
   function closeLb(){lb.classList.remove('open');}
   lb.addEventListener('click',closeLb);
 
-  // contact form: sends to filmbyaws@gmail.com through FormSubmit
-  var FORM_URL='https://formsubmit.co/ajax/filmbyaws@gmail.com';
+  // contact form: sends to filmbyaws@gmail.com through Web3Forms (the access key is public by design)
+  var FORM_URL='https://api.web3forms.com/submit', FORM_KEY='94377968-3ba2-4c0a-a8fc-283ae29c7f0d';
   document.getElementById('c-form').addEventListener('submit',function(e){
     e.preventDefault();
     var note=document.getElementById('c-note');
@@ -707,7 +707,7 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
     var msg=document.getElementById('f-msg').value.trim();
     if(!name||!email||!msg){note.textContent='Please fill in your name, email and message.';return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){note.textContent='Please enter a valid email address.';return;}
-    btn.disabled=true;note.textContent='Sending\u2026 this can take up to a minute, please keep this page open.';
+    btn.disabled=true;note.textContent='Sending\u2026';
     var form=this;
     var ctl=window.AbortController?new AbortController():null, timer=ctl?setTimeout(function(){ctl.abort();},60000):null;
     function fallback(){
@@ -718,7 +718,7 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
       note.appendChild(a);note.appendChild(document.createTextNode(' (your message is already filled in).'));
     }
     fetch(FORM_URL,{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({name:name,email:email,message:msg,_subject:'New message from your website',_replyto:email,_template:'table',_captcha:'false'})})
+      body:JSON.stringify({access_key:FORM_KEY,subject:'New message from your website',from_name:'filmbyaws.com',name:name,email:email,message:msg,botcheck:''})})
       .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
       .then(function(d){if(d&&(d.success===false||d.success==='false'))throw new Error(d.message||'not sent');
         form.reset();note.textContent='Thank you, your message has been sent. I\u2019ll get back to you soon.';})
