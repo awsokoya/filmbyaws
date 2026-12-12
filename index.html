@@ -111,6 +111,8 @@ img{display:block}
 .grid .go figcaption{display:flex;justify-content:space-between;gap:8px}
 .grid .ph.empty{display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-size:10px;letter-spacing:.18em;color:#6E6B66;text-transform:uppercase;border:1px dashed #B9B5AE;background:transparent}
 .back{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:10px 0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#3F3D3A}
+.s-logo{display:block;width:76px;height:76px;border-radius:50%;object-fit:cover;margin:0 0 18px}
+.s-logo[hidden]{display:none}
 .s-note{margin:0 0 32px;max-width:520px;font-size:15px;line-height:1.6;color:#2A2927}
 .s-next{display:flex;justify-content:center;margin-top:56px}
 .grid .ph{aspect-ratio:4/5;background:#DAD7D1;overflow:hidden}
@@ -346,6 +348,7 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
       <h2 id="s-title">Series</h2>
       <p class="caps" id="s-count"></p>
     </div>
+    <img class="s-logo" id="s-logo" alt="" hidden>
     <p class="s-note" id="s-note"></p>
     <div class="grid" id="s-grid"></div>
     <div class="s-next"><a class="btn" href="#series" id="s-next">Next concept</a></div>
@@ -468,7 +471,7 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
     owambe:{title:'Owambe',slug:'owambe-editorial',group:'editorials',files:6,note:'Shot during a video for Haus 419, the party group I photograph for. When we came across these girls in their geles, I put together a shot list on the spot, and from there we brought it to life.'},
     rashid:{title:'Quiet Confidence, Loud Details',slug:'rashid-editorial',group:'editorials',files:3,note:'Rashid had a great outfit on that day, and on our way somewhere we stumbled on a spot that matched it perfectly. The setting, the timing and the look all lined up. Rashid is quietly confident, and here the loud details of his outfit did the talking.'},
     elegance:{title:'Unapologetic Elegance',slug:'unapologetic-elegance',group:'editorials',files:7,note:'A beauty-led editorial built around her makeup: blue lids, lilac lips and a lime dress, shot on film from golden hour into the night.'},
-    haus419:{title:'Haus 419',slug:'haus-419',group:'client',files:34,captions:{1:'Founders of Haus 419'},note:'Haus 419 is an Atlanta creative house and party collective, \u201cthe hotline to Africa.\u201d I\u2019ve been their photographer for two years, and these are some of my favorite moments from their events.'},
+    haus419:{title:'Haus 419',slug:'haus-419',group:'client',files:34,captions:{1:'Founders of Haus 419'},logo:'img/haus-419-logo.jpg',note:'Haus 419 is an Atlanta-based African collective, known as \u201cthe hotline to Africa\u201d and loved for the Afrocentric atmosphere they bring to every event. I\u2019ve been their photographer for two years now, and these are some of my favorite moments.'},
     saintondres:{title:'Saint Ondres',slug:'saint-ondres',group:'client',files:7,note:'Saint Ondres is a local Atlanta brand that takes a swimwear look and brings it to tank tops and T-shirts.'},
     plusone:{title:'Plus One',slug:'plusone',group:'client',files:10,note:'Plus One is a local Atlanta brand founded and run by my cousin Kareem, and I’ve shot their last three rollouts. This one is especially close to me, because it’s a family affair.'},
     abstract:{title:'Abstract',slug:'abstract',group:'client',files:11,note:'Abstract is another local Atlanta brand, and another family affair that’s close to my heart. This covers their Drip Repair rollout, along with some of the shots I did for them earlier in the year.'},
@@ -609,6 +612,7 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
   function renderSeries(){
     var sr=SERIES[series], grp=GROUPS[sr.group];
     document.getElementById('s-title').textContent=sr.title;
+    var lg=document.getElementById('s-logo');if(sr.logo){lg.src=sr.logo;lg.alt=sr.title+' logo';lg.hidden=false;}else{lg.hidden=true;lg.removeAttribute('src');}
     var back=document.getElementById('s-back'); back.dataset.cat=sr.group; back.querySelector('span').textContent=grp.label;
     document.getElementById('s-note').textContent=sr.note?sr.note:sr.group==='editorials'?'[A line or two about this editorial: the team, the styling, where it was shot.]':sr.group==='client'?'[A line or two about this project: the brand, the brief, what was delivered.]':sr.group==='portraits'?'[A line or two about this shoot: who, where, the feel of it.]':'[A line or two about this concept: the idea, the styling, where it was shot.]';
     var g=document.getElementById('s-grid'); g.innerHTML='';
