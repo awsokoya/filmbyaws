@@ -707,15 +707,23 @@ form label{display:block;font-size:11px;letter-spacing:.2em;text-transform:upper
     var msg=document.getElementById('f-msg').value.trim();
     if(!name||!email||!msg){note.textContent='Please fill in your name, email and message.';return;}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){note.textContent='Please enter a valid email address.';return;}
-    btn.disabled=true;note.textContent='Sending\u2026';
+    btn.disabled=true;note.textContent='Sending\u2026 this can take up to a minute, please keep this page open.';
     var form=this;
-    fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    var ctl=window.AbortController?new AbortController():null, timer=ctl?setTimeout(function(){ctl.abort();},60000):null;
+    function fallback(){
+      var href='mailto:filmbyaws@gmail.com?subject='+encodeURIComponent('Website enquiry from '+name)+'&body='+encodeURIComponent(msg+'\n\n'+name+'\n'+email);
+      note.innerHTML='';
+      note.appendChild(document.createTextNode('Sorry, the form isn\u2019t sending right now. '));
+      var a=document.createElement('a');a.href=href;a.textContent='Send it by email instead';a.style.textDecoration='underline';
+      note.appendChild(a);note.appendChild(document.createTextNode(' (your message is already filled in).'));
+    }
+    fetch(FORM_URL,{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({name:name,email:email,message:msg,_subject:'New message from your website',_replyto:email,_template:'table',_captcha:'false'})})
-      .then(function(r){if(!r.ok)throw new Error();return r.json();})
-      .then(function(d){if(d&&(d.success===false||d.success==='false'))throw new Error();
+      .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+      .then(function(d){if(d&&(d.success===false||d.success==='false'))throw new Error(d.message||'not sent');
         form.reset();note.textContent='Thank you, your message has been sent. I\u2019ll get back to you soon.';})
-      .catch(function(){note.textContent='Sorry, that didn\u2019t go through. Please email filmbyaws@gmail.com directly.';})
-      .then(function(){btn.disabled=false;});
+      .catch(function(err){if(window.console)console.warn('Contact form:',err&&err.message);fallback();})
+      .then(function(){if(timer)clearTimeout(timer);btn.disabled=false;});
   });
 
   // dropdown menu from the top-left icon (falls back to #menu without script)
